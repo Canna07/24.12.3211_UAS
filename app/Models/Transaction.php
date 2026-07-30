@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Transaction extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'event_id',
+        'order_id',
+        'customer_name',
+        'customer_email',
+        'customer_phone',
+        'total_price',
+        'status',
+        'snap_token',
+        'reserved_until',
+    ];
+
+    protected $casts = [
+        'reserved_until' => 'datetime',
+    ];
+
+    public function event()
+    {
+        return $this->belongsTo(Event::class);
+    }
+}
