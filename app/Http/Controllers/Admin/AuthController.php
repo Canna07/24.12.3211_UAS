@@ -24,6 +24,8 @@ class AuthController extends Controller
 
         ]);
 
+        $credentials['role'] = 'admin';
+
         if(Auth::attempt($credentials)){
 
             $request->session()->regenerate();
